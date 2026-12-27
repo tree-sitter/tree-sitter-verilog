@@ -2949,7 +2949,7 @@ module.exports = grammar({
     /* A.4.2 Generated instantiation */
 
     generate_region: $ => seq(
-      'generate', repeat($._generate_item), 'endgenerate',
+      'generate', repeat(choice($._directives, $._generate_item)), 'endgenerate',
     ),
 
     loop_generate_construct: $ => seq(
@@ -2999,7 +2999,7 @@ module.exports = grammar({
         optseq($.generate_block_identifier, ':'),
         'begin',
         optseq(':', $.generate_block_identifier),
-        repeat($._generate_item),
+        repeat(choice($._directives, $._generate_item)),
         'end',
         optseq(':', $.generate_block_identifier),
       ),

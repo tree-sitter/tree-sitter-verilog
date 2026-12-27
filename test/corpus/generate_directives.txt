@@ -1,0 +1,96 @@
+============================================
+directives in a generate region
+============================================
+
+`define STYLE (* keep = "true" *)
+module top;
+  generate
+    `STYLE wire sample;
+    `ifdef EXTRA
+      wire extra;
+    `endif
+  endgenerate
+endmodule
+
+----
+
+(source_file
+  (text_macro_definition
+    (text_macro_name
+      (text_macro_identifier
+        (simple_identifier)))
+    (macro_text))
+  (module_declaration
+    (module_header
+      (module_keyword)
+      (simple_identifier))
+    (generate_region
+      (text_macro_usage
+        (text_macro_identifier
+          (simple_identifier)))
+      (module_or_generate_item
+        (package_or_generate_item_declaration
+          (net_declaration
+            (net_type)
+            (list_of_net_decl_assignments
+              (net_decl_assignment
+                (simple_identifier))))))
+      (id_directive
+        (text_macro_identifier
+          (simple_identifier)))
+      (module_or_generate_item
+        (package_or_generate_item_declaration
+          (net_declaration
+            (net_type)
+            (list_of_net_decl_assignments
+              (net_decl_assignment
+                (simple_identifier))))))
+      (zero_directive))))
+
+============================================
+attribute macro in a named generate block
+============================================
+
+`define STYLE (* keep = "true" *)
+module top;
+  if (1) begin : lane
+    `STYLE logic sample;
+  end
+endmodule
+
+----
+
+(source_file
+  (text_macro_definition
+    (text_macro_name
+      (text_macro_identifier
+        (simple_identifier)))
+    (macro_text))
+  (module_declaration
+    (module_header
+      (module_keyword)
+      (simple_identifier))
+    (module_or_generate_item
+      (if_generate_construct
+        (constant_expression
+          (constant_primary
+            (primary_literal
+              (integral_number
+                (decimal_number
+                  (unsigned_number))))))
+        (generate_block
+          (generate_block_identifier
+            (generate_block_identifier
+              (simple_identifier)))
+          (text_macro_usage
+            (text_macro_identifier
+              (simple_identifier)))
+          (module_or_generate_item
+            (package_or_generate_item_declaration
+              (data_declaration
+                (data_type_or_implicit1
+                  (data_type
+                    (integer_vector_type)))
+                (list_of_variable_decl_assignments
+                  (variable_decl_assignment
+                    (simple_identifier)))))))))))
